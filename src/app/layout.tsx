@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import { getSettings } from "@/lib/data";
 import { getLocale } from "@/lib/i18n/server";
 import { normalizeImageUrl } from "@/lib/image-url";
+import { baseUrl } from "@/lib/utils";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   const title = settings.seoTitle || `${settings.siteName} | ${settings.companyName}`;
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    metadataBase: new URL(baseUrl()),
     title: { default: title, template: `%s | ${settings.siteName}` },
     description: settings.seoDescription,
     applicationName: settings.siteName,

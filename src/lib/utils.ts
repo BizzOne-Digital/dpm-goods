@@ -57,7 +57,17 @@ export function toPlain<T>(value: unknown): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
+/** Public site origin: NEXT_PUBLIC_SITE_URL, else Vercel's production domain, else localhost. */
+export function baseUrl(): string {
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  // A localhost value copied from .env.example must not leak into production URLs.
+  const explicit = configured && !(vercel && configured.includes("localhost")) ? configured : "";
+  const url = explicit || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  return url.replace(/\/$/, "");
+}
+
 export function siteUrl(path = ""): string {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  const base = baseUrl();
   return `${base}${path}`;
 }
