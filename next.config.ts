@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  serverExternalPackages: ["mongoose", "sanitize-html"],
+  serverExternalPackages: ["mongoose"],
   poweredByHeader: false,
   async headers() {
     return [
